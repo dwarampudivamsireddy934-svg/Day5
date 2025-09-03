@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>To-Do List App</title>
+    <link rel="stylesheet" href="Day5.css">
+</head>
+<body>
+    <div class="container">
+        <h2>To-Do List</h2>
+        <div>
+            <input type="text" id="taskInput" placeholder="Enter a new task">
+            <button id="addBtn">Add Task</button>
+        </div>
+        <div class="error" id="errorMsg"></div>
+        <ul id="taskList"></ul>
+    </div>
+    <script>
+        const taskInput = document.getElementById('taskInput');
+        const addBtn = document.getElementById('addBtn');
+        const taskList = document.getElementById('taskList');
+        const errorMsg = document.getElementById('errorMsg');
+
+        addBtn.onclick = function() {
+            const taskText = taskInput.value.trim();
+            errorMsg.textContent = '';
+            if (!taskText) {
+                errorMsg.textContent = 'Task cannot be empty!';
+                return;
+            }
+            const li = document.createElement('li');
+            const checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            const span = document.createElement('span');
+            span.className = 'task-text';
+            span.textContent = taskText;
+            const delBtn = document.createElement('button');
+            delBtn.className = 'delete-btn';
+            delBtn.textContent = 'Delete';
+
+            checkbox.onchange = function() {
+                if (checkbox.checked) {
+                    span.classList.add('completed');
+                } else {
+                    span.classList.remove('completed');
+                }
+            };
+            delBtn.onclick = function() {
+                taskList.removeChild(li);
+            };
+            li.appendChild(checkbox);
+            li.appendChild(span);
+            li.appendChild(delBtn);
+            taskList.appendChild(li);
+            taskInput.value = '';
+        };
+        taskInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') addBtn.click();
+        });
+    </script>
